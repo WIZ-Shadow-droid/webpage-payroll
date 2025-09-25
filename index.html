@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payroll Input</title>
+  <style>
+     body { 
+      font-family: 'Arial', sans-serif; 
+      background: #212121; 
+      color: #fff; 
+      padding: 20px;
+      margin: 0;
+    }
+    h2 { 
+      font-size: 2em; 
+      text-align: center; 
+      color: #E0E0E0; 
+      margin-bottom: 20px; 
+      border-bottom: 3px solid #5F6366;
+      padding-bottom: 10px;
+    }
+    form {
+      background: #333; 
+      border-radius: 10px; 
+      padding: 20px; 
+      width: 320px;
+      margin: 0 auto;
+      border: 2px solid #555;
+    }
+    label { 
+      display: block; 
+      font-size: 1.1em; 
+      margin: 10px 0 5px;
+    }
+    input[type="text"], input[type="number"] {
+      width: 100%; 
+      padding: 12px; 
+      border: 2px solid #555; 
+      background: #444; 
+      color: #ddd; 
+      font-size: 1em; 
+      border-radius: 5px;
+    }
+    input[type="text"]:focus, input[type="number"]:focus {
+      outline: none;
+      border-color: #00BFFF;
+      background: #333;
+    }
+    button {
+      margin-top: 20px; 
+      padding: 12px; 
+      width: 100%; 
+      background-color: #4CAF50;
+      border: none; 
+      color: white; 
+      font-size: 1.1em; 
+      border-radius: 5px; 
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #388E3C;
+    }
+    .footer {
+      text-align: center;
+      color: #ccc;
+      margin-top: 30px;
+      font-size: 0.8em;
+    }
+  </style>
+</head>
+<body>
+  <h2>Payroll Program - Input Page</h2>
+  <form id="payrollForm">
+    <label>Employee Name:
+      <input type="text" id="name" required>
+    </label>
+
+    <label>Rate per Day:
+      <input type="number" id="rate" required>
+    </label>
+
+    <label>Days Worked:
+      <input type="number" id="days" required>
+    </label>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    document.getElementById('payrollForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const rate = parseFloat(document.getElementById('rate').value);
+      const days = parseFloat(document.getElementById('days').value);
+
+      const data = {
+        name,
+        rate,
+        days
+      };
+
+      localStorage.setItem('payrollData', JSON.stringify(data));
+      window.location.href = 'display.html';
+    });
+  </script>
+</body>
+</html>

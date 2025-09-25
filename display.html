@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payroll Result</title>
+  <style>
+     body { 
+      font-family: 'Arial', sans-serif; 
+      background: #212121; 
+      color: #fff; 
+      padding: 20px;
+      margin: 0;
+    }
+    h2 { 
+      font-size: 2em; 
+      text-align: center; 
+      color: #E0E0E0; 
+      margin-bottom: 20px; 
+      border-bottom: 3px solid #5F6366;
+      padding-bottom: 10px;
+    }
+    .container {
+      background: #333; 
+      padding: 20px; 
+      border-radius: 10px; 
+      width: 400px;
+      margin: 0 auto;
+      border: 2px solid #555;
+    }
+    .result { 
+      margin: 10px 0; 
+      padding: 10px;
+      background: #444;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.1em;
+    }
+    .label {
+      font-weight: bold;
+      color: #00BFFF;
+    }
+    .footer {
+      text-align: center;
+      color: #ccc;
+      margin-top: 30px;
+      font-size: 0.8em;
+    }
+  </style>
+</head>
+<body>
+  <h2>Payroll Program - Display Page</h2>
+  <div class="container" id="resultContainer"></div>
+
+  <script>
+    const data = JSON.parse(localStorage.getItem('payrollData'));
+
+    if (data) {
+      const { name, rate, days } = data;
+      const grossPay = rate * days;
+
+
+      const sss = grossPay * 0.05;
+      const pagibig = grossPay * 0.03;
+      const philhealth = grossPay * 0.02;
+      const tax = grossPay * 0.05;
+
+      const totalDeduction = sss + pagibig + philhealth + tax;
+      const netPay = grossPay - totalDeduction;
+
+      const resultContainer = document.getElementById('resultContainer');
+
+      resultContainer.innerHTML = `
+        <div class="result"><span class="label">Employee Name:</span> ${name}</div>
+        <div class="result"><span class="label">Rate per Day:</span> ₱${rate.toFixed(2)}</div>
+        <div class="result"><span class="label">Days Worked:</span> ${days}</div>
+        <div class="result"><span class="label">Gross Pay:</span> ₱${grossPay.toFixed(2)}</div>
+        <hr>
+        <div class="result"><span class="label">SSS (5%):</span> ₱${sss.toFixed(2)}</div>
+        <div class="result"><span class="label">Pag-ibig (3%):</span> ₱${pagibig.toFixed(2)}</div>
+        <div class="result"><span class="label">Philhealth (2%):</span> ₱${philhealth.toFixed(2)}</div>
+        <div class="result"><span class="label">Tax (5%):</span> ₱${tax.toFixed(2)}</div>
+        <div class="result"><span class="label">Total Deductions:</span> ₱${totalDeduction.toFixed(2)}</div>
+        <hr>
+        <div class="result"><span class="label">Net Pay:</span> ₱${netPay.toFixed(2)}</div>
+      `;
+    } else {
+      document.getElementById('resultContainer').innerText = 'No data found. Please go back to the input page.';
+    }
+  </script>
+</body>
+</html>
